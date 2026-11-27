@@ -2,7 +2,7 @@
 
 An AI agent that reads Saudi e-invoices (digital or scanned), checks them the way an accountant would, and sends only the suspicious ones to a human.
 
-**[Try the live demo](YOUR-APP-LINK.streamlit.app)** · fictional data only, please don't upload real invoices.
+**[Try the live demo](https://invoice-agent-s.streamlit.app/)** · fictional data only, please don't upload real invoices.
 
 ## What it does
 
