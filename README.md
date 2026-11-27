@@ -93,4 +93,3 @@ Get a free key at [aistudio.google.com](https://aistudio.google.com). The dashbo
 - A weekly spending report
 - PostgreSQL and authentication for real use
 
-Built by [your name].
