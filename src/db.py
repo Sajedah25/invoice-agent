@@ -92,8 +92,8 @@ def save_unread(source_file, read_method, status, reason):
 
 
 def list_invoices(status=None):
-    sql = ("SELECT id, source_file, status, supplier_name, invoice_number, total, processed_at "
-           "FROM invoices")
+    sql = ("SELECT id, source_file, read_method, status, supplier_name, invoice_number, "
+           "issue_date, vat_amount, total, processed_at FROM invoices")
     params = ()
     if status:
         sql += " WHERE status = ?"

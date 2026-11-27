@@ -3,7 +3,9 @@ import uuid
 from pathlib import Path
 from typing import Literal
 
+import pymupdf
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel
 
 from src import db
@@ -24,6 +26,11 @@ class Review(BaseModel):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse(url="/docs")
 
 
 @app.post("/invoices")
@@ -49,6 +56,17 @@ def get_one(invoice_id: int):
     if invoice is None:
         raise HTTPException(status_code=404, detail="Invoice not found")
     return invoice
+
+
+@app.get("/invoices/{invoice_id}/preview")
+def preview(invoice_id: int):
+    invoice = db.get_invoice(invoice_id)
+    if invoice is None or not Path(invoice["source_file"]).exists():
+        raise HTTPException(status_code=404, detail="Invoice file not found")
+    doc = pymupdf.open(invoice["source_file"])
+    png = doc[0].get_pixmap(dpi=110).tobytes("png")
+    doc.close()
+    return Response(content=png, media_type="image/png")
 
 
 @app.post("/invoices/{invoice_id}/review")

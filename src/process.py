@@ -1,12 +1,17 @@
 import sys
+import time
 
 from src import db
 from src.agent import agent
 
+PAUSE_SECONDS = 5
+
 
 def process_files(paths):
     db.init_db()
-    for path in paths:
+    for i, path in enumerate(paths):
+        if i > 0:
+            time.sleep(PAUSE_SECONDS)
         print(f"\n=== {path}")
         state = agent.invoke({"path": path})
         print(f"#{state['invoice_id']} {state['status'].upper()}")
