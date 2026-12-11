@@ -23,7 +23,7 @@ STATUS = {
     "pending": ("Pending", "#8a8984"),
 }
 
-st.set_page_config(page_title="Invoice Agent", layout="wide")
+st.set_page_config(page_title="Invoice Agent", page_icon="🧾", layout="wide")
 st.markdown("""
 <style>
 .block-container {padding-top: 2rem;}
