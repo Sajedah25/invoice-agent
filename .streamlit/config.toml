@@ -7,3 +7,5 @@ textColor = "#0b0b0b"
 font = "sans serif"
 [server]
 maxUploadSize = 5
+[client]
+toolbarMode = "minimal"
